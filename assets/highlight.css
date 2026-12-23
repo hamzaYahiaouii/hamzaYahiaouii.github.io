@@ -1,0 +1,12 @@
+/* VS-Code-dark-style code blocks */
+pre.code{background:#1e1e1e;border:1px solid #2d2d2d;border-radius:8px;padding:1rem 1.1rem;
+  overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;
+  line-height:1.6;margin:.6rem 0 0;white-space:pre;color:#d4d4d4;}
+pre.code .tok-k{color:#569cd6;}
+pre.code .tok-s{color:#ce9178;}
+pre.code .tok-c{color:#6a9955;font-style:italic;}
+pre.code .tok-n{color:#b5cea8;}
+pre.code .tok-f{color:#dcdcaa;}
+pre.code .tok-t{color:#4ec9b0;}
+pre.code .tok-v{color:#9cdcfe;}
+pre.code .tok-op{color:#d4d4d4;}
