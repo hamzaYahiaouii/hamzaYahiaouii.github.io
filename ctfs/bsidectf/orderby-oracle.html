@@ -11,11 +11,10 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2>CTFS</h2>
-    <a class="nav-item" href="../../index.html"><span>Home</span></a>
-    <a class="nav-item" href="../../ctfs/index.html"><span>CTFS</span></a>
-    <a class="nav-item" href="../../ctfs/nitectf/index.html"><span>niteCTF</span></a>
-    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
+    <h2><a href="../../ctfs/index.html">CTFS</a></h2>
+    <a class="nav-item" href="../../index.html">Home</a>
+    <details class="nav-folder" open><summary><span class="folder"></span>CTFS</summary><div class="nav-children"><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../../ctfs/nitectf/index.html">niteCTF</a></summary><div class="nav-children"><a class="nav-item" href="../../ctfs/nitectf/curator-bot.html">Curator Bot</a></div></details><details class="nav-folder" open><summary><span class="folder"></span><a class="folder-link" href="../../ctfs/bsidectf/index.html">BsideCtf</a></summary><div class="nav-children"><a class="nav-item" href="../../ctfs/bsidectf/lfi-idor.html">LFI to IDOR</a><a class="nav-item" href="../../ctfs/bsidectf/ssti-query-params.html">SSTI filter bypass</a><a class="nav-item active" href="../../ctfs/bsidectf/orderby-oracle.html">ORDER BY oracle</a><a class="nav-item" href="../../ctfs/bsidectf/prisma-oracle.html">Prisma filter oracle</a></div></details></div></details>
+    <details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../../htb/index.html">HTB</a></summary><div class="nav-children"><a class="nav-item" href="../../htb/trea-portal.html">Trea Portal</a><a class="nav-item" href="../../htb/secure-note.html">Secure Note</a></div></details>
   </nav>
   <div class="main">
     <div class="topbar">
@@ -26,8 +25,10 @@
 <p class="crumbs"><a href="../index.html">CTFS</a><span>/</span><a href="index.html">BsideCtf</a><span>/</span>Admin takeover by ORDER BY oracle</p>
 <h1 class="small">Admin takeover by ORDER BY oracle</h1>
 <p class="challenge">Catalog API ORDER BY Oracle — Admin Takeover · Dec 19, 2026</p>
-<a class="download" href="../files/LibraryVault.zip" download>LibraryVault.zip⬇</a>
+<a class="download" href="../files/LibraryVault.zip" download>LibraryVault.zip</a>
 
+<div class="tabs"><button type="button" class="tab active" data-tab="analysis">Analysis</button><button type="button" class="tab" data-tab="source">Source Code</button></div>
+<div class="panel" data-panel="analysis">
 <div class="part" style="border-left-color:#fcd34d">
 <h2>Summary</h2>
 <p>The app has an endpoint called <code>/api/catalog</code>. It's supposed to just show a public list of books. But you can tell it to look at a different table (like <code>users</code>) and sort by any column — even a column it's supposed to keep secret, like <code>passwordhash</code>.</p>
@@ -205,9 +206,16 @@
 <p>3. Use a proper password hashing method (like bcrypt) with a random salt per user, instead of plain MD5. This stops attackers from knowing their own account's exact hash in advance, which the whole trick depends on.</p>
 <p>4. Don't generate admin's password from a small template like <code>EMP-#########</code>. A truly random password search space is way too big to brute-force this way.</p>
 </div>
-    </div>
+</div>
+<div class="panel" data-panel="source" hidden>
+<p class="src-info">26 files from the challenge source. Files marked <b class="dot"></b> are mentioned in the analysis.</p>
+<div class="explorer" data-source="orderby-oracle"></div>
+</div>
+</div>
   </div>
 </div>
 <script src="../../assets/lights.js"></script>
+<script src="../source/orderby-oracle.js"></script>
+<script src="../../assets/source.js"></script>
 </body>
 </html>

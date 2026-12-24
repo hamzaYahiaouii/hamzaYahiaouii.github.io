@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HTB</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/highlight.css">
+</head>
+<body>
+<div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
+<div class="app">
+  <nav class="sidebar">
+    <h2><a href="../ctfs/index.html">CTFS</a></h2>
+    <a class="nav-item" href="../index.html">Home</a>
+    <details class="nav-folder"><summary><span class="folder"></span>CTFS</summary><div class="nav-children"><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../ctfs/nitectf/index.html">niteCTF</a></summary><div class="nav-children"><a class="nav-item" href="../ctfs/nitectf/curator-bot.html">Curator Bot</a></div></details><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../ctfs/bsidectf/index.html">BsideCtf</a></summary><div class="nav-children"><a class="nav-item" href="../ctfs/bsidectf/lfi-idor.html">LFI to IDOR</a><a class="nav-item" href="../ctfs/bsidectf/ssti-query-params.html">SSTI filter bypass</a><a class="nav-item" href="../ctfs/bsidectf/orderby-oracle.html">ORDER BY oracle</a><a class="nav-item" href="../ctfs/bsidectf/prisma-oracle.html">Prisma filter oracle</a></div></details></div></details>
+    <details class="nav-folder" open><summary><span class="folder"></span><a class="folder-link" href="../htb/index.html">HTB</a></summary><div class="nav-children"><a class="nav-item" href="../htb/trea-portal.html">Trea Portal</a><a class="nav-item" href="../htb/secure-note.html">Secure Note</a></div></details>
+  </nav>
+  <div class="main">
+    <div class="topbar">
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <span class="tb-title">HTB</span>
+    </div>
+    <div class="content">
+<p class="crumbs">HTB</p>
+<h1>HTB</h1>
+<p class="sub">Pick a box to read the full writeup.</p>
+<div class="card-grid">
+<a class="card" href="trea-portal.html"><h3>Trea Portal</h3><p>A type confusion bug in the username parameter leads to XPath injection and access to the admin’s information.</p><span class="tags"><span class="tag-pill">Type confusion</span><span class="tag-pill">XPath injection</span></span><span class="go">Read writeup</span></a>
+<a class="card" href="secure-note.html"><h3>Secure Note</h3><p>A prototype pollution bug in a note update route lets you forge a fake peer connection and slip past a localhost-only /flag check.</p><span class="tags"><span class="tag-pill">Prototype pollution</span><span class="tag-pill">NoSQL</span><span class="tag-pill">Node.js</span></span><span class="go">Read writeup</span></a>
+</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/lights.js"></script>
+</body>
+</html>

@@ -11,11 +11,10 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2>CTFS</h2>
-    <a class="nav-item" href="../../index.html"><span>Home</span></a>
-    <a class="nav-item" href="../../ctfs/index.html"><span>CTFS</span></a>
-    <a class="nav-item active" href="../../ctfs/nitectf/index.html"><span>niteCTF</span></a>
-    <a class="nav-item" href="../../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
+    <h2><a href="../../ctfs/index.html">CTFS</a></h2>
+    <a class="nav-item" href="../../index.html">Home</a>
+    <details class="nav-folder" open><summary><span class="folder"></span>CTFS</summary><div class="nav-children"><details class="nav-folder" open><summary><span class="folder"></span><a class="folder-link" href="../../ctfs/nitectf/index.html">niteCTF</a></summary><div class="nav-children"><a class="nav-item active" href="../../ctfs/nitectf/curator-bot.html">Curator Bot</a></div></details><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../../ctfs/bsidectf/index.html">BsideCtf</a></summary><div class="nav-children"><a class="nav-item" href="../../ctfs/bsidectf/lfi-idor.html">LFI to IDOR</a><a class="nav-item" href="../../ctfs/bsidectf/ssti-query-params.html">SSTI filter bypass</a><a class="nav-item" href="../../ctfs/bsidectf/orderby-oracle.html">ORDER BY oracle</a><a class="nav-item" href="../../ctfs/bsidectf/prisma-oracle.html">Prisma filter oracle</a></div></details></div></details>
+    <details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../../htb/index.html">HTB</a></summary><div class="nav-children"><a class="nav-item" href="../../htb/trea-portal.html">Trea Portal</a><a class="nav-item" href="../../htb/secure-note.html">Secure Note</a></div></details>
   </nav>
   <div class="main">
     <div class="topbar">
@@ -27,6 +26,8 @@
 <h1 class="small">Curator Bot: Prototype Pollution Chain to Pug RCE</h1>
 <p class="challenge">A two-stage web challenge: escalate to curator through prototype pollution and type-coercion bugs, then turn that access into XSS in an admin bot and server-side RCE through Pug.</p>
 
+<div class="tabs"><button type="button" class="tab active" data-tab="analysis">Analysis</button><button type="button" class="tab" data-tab="source">Source Code</button></div>
+<div class="panel" data-panel="analysis">
 <div class="part" style="border-left-color:#fcd34d">
 <h2>Overview</h2>
 <p class="challenge">A two-stage web challenge: first escalate to an admin/curator session purely through prototype pollution and type-coercion bugs, then use that access to get an XSS payload run inside an authenticated bot, pivoting that into server-side RCE via a known Pug vulnerability.</p>
@@ -115,9 +116,14 @@
 <h2>Throughline</h2>
 <p>Every privilege boundary in this challenge — the pollution denylist, the user lookup, the admin-merge filter — checked names at one specific position (a literal blocklist, or depth 0 only) and never checked whether a resolved value was an own property versus one found by walking the prototype chain. Each stage was the same question asked in a new place: does this code use <code>obj[key]</code> or <code>key in obj</code> without an own-property guard, and what inherited object sits one hop further down the chain than the filter assumed?</p>
 </div>
-    </div>
+</div>
+<div class="panel" data-panel="source" hidden>
+<p class="src-info">No available source code for this challenge.</p>
+</div>
+</div>
   </div>
 </div>
 <script src="../../assets/lights.js"></script>
+<script src="../../assets/source.js"></script>
 </body>
 </html>

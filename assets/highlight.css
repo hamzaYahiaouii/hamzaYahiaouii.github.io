@@ -14,3 +14,9 @@ pre.code .tok-v{color:#7fdbff;}
 pre.code .tok-op{color:#ff7ab2;}
 pre::-webkit-scrollbar{height:8px;}
 pre::-webkit-scrollbar-thumb{background:#3b2f5c;border-radius:8px;}
+/* window dots drawn in the background so scrolling can't clip them */
+pre,pre.code{border-top:1px solid #2c2638;padding-top:42px;
+  background:radial-gradient(circle at 16px 14px,#ff5f57 4.5px,transparent 5px),radial-gradient(circle at 32px 14px,#febc2e 4.5px,transparent 5px),
+    radial-gradient(circle at 48px 14px,#28c840 4.5px,transparent 5px),linear-gradient(#15121b 28px,#000 28px);}
+pre::before,pre.code::before{display:none;}
+.viewer pre.code{border:0;padding-top:1rem;background:#000;}

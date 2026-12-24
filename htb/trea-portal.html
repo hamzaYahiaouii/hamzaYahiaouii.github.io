@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trea Portal</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/highlight.css">
+</head>
+<body>
+<div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
+<div class="app">
+  <nav class="sidebar">
+    <h2><a href="../ctfs/index.html">CTFS</a></h2>
+    <a class="nav-item" href="../index.html">Home</a>
+    <details class="nav-folder"><summary><span class="folder"></span>CTFS</summary><div class="nav-children"><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../ctfs/nitectf/index.html">niteCTF</a></summary><div class="nav-children"><a class="nav-item" href="../ctfs/nitectf/curator-bot.html">Curator Bot</a></div></details><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../ctfs/bsidectf/index.html">BsideCtf</a></summary><div class="nav-children"><a class="nav-item" href="../ctfs/bsidectf/lfi-idor.html">LFI to IDOR</a><a class="nav-item" href="../ctfs/bsidectf/ssti-query-params.html">SSTI filter bypass</a><a class="nav-item" href="../ctfs/bsidectf/orderby-oracle.html">ORDER BY oracle</a><a class="nav-item" href="../ctfs/bsidectf/prisma-oracle.html">Prisma filter oracle</a></div></details></div></details>
+    <details class="nav-folder" open><summary><span class="folder"></span><a class="folder-link" href="../htb/index.html">HTB</a></summary><div class="nav-children"><a class="nav-item active" href="../htb/trea-portal.html">Trea Portal</a><a class="nav-item" href="../htb/secure-note.html">Secure Note</a></div></details>
+  </nav>
+  <div class="main">
+    <div class="topbar">
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <span class="tb-title">Trea Portal</span>
+    </div>
+    <div class="content">
+<p class="crumbs"><a href="index.html">HTB</a><span>/</span>Trea Portal</p>
+<h1 class="small">Trea Portal</h1>
+<p class="challenge">A type confusion bug in the username parameter leads to XPath injection and access to the admin’s information.</p>
+<div class="part" style="border-left-color:#fcd34d">
+<h2>Summary</h2>
+<p>This is a type confusion vulnerability that allows bypassing security checks. The code only checks that the username is a string, but we succeeded in submitting an array that passed both security checks, and with a well-crafted payload we were able to exploit an XPath injection / IDOR to see admin information.</p>
+</div>
+
+<div class="part" style="border-left-color:#9333ea">
+<h2>Code Analysis</h2>
+
+<p>Checking the version first, i was able to find that <code>@fastify/jwt: "^10.0.0"</code> had 2 vulnerabilities. i tried to use that to change to admin directly, but unfortunately none of them was exploitable.</p>
+
+<p>Checking the source code, the interesting part was in <code>profile.js</code>, where you can view your info, and in another function you can view other users&#39; info, which was restricted at that moment.</p>
+
+<p>To check for another user you send a request to: <code>/api/user?username=XXXX</code></p>
+
+<p class="label">code that checks and returns other users&#39; info:</p>
+<pre class="code"><span class="tok-c">// Temporarily restricted during migration.</span>
+<span class="tok-c">// TODO: reimplement with request schema validation</span>
+<span class="tok-k">if</span> <span class="tok-op">(</span><span class="tok-k">typeof</span> <span class="tok-v">username</span> <span class="tok-op">=</span><span class="tok-op">=</span><span class="tok-op">=</span> <span class="tok-s">&#x27;string&#x27;</span> <span class="tok-op">&amp;</span><span class="tok-op">&amp;</span> <span class="tok-v">username</span> <span class="tok-op">!</span><span class="tok-op">=</span><span class="tok-op">=</span> <span class="tok-v">tokenPayload</span><span class="tok-op">.</span><span class="tok-v">username</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-k">return</span> <span class="tok-v">res</span><span class="tok-op">.</span><span class="tok-f">status</span><span class="tok-op">(</span><span class="tok-n">403</span><span class="tok-op">)</span><span class="tok-op">.</span><span class="tok-f">send</span><span class="tok-op">(</span><span class="tok-op">{</span> <span class="tok-v">err</span><span class="tok-op">:</span> <span class="tok-s">&#x27;Access denied&#x27;</span> <span class="tok-op">}</span><span class="tok-op">)</span>
+<span class="tok-op">}</span>
+
+<span class="tok-k">const</span> <span class="tok-v">user</span> <span class="tok-op">=</span> <span class="tok-k">await</span> <span class="tok-f">getUserByUsername</span><span class="tok-op">(</span><span class="tok-v">username</span><span class="tok-op">)</span>
+
+<span class="tok-k">if</span> <span class="tok-op">(</span><span class="tok-op">!</span><span class="tok-v">user</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-k">return</span> <span class="tok-v">res</span><span class="tok-op">.</span><span class="tok-f">status</span><span class="tok-op">(</span><span class="tok-n">404</span><span class="tok-op">)</span><span class="tok-op">.</span><span class="tok-f">send</span><span class="tok-op">(</span><span class="tok-op">{</span> <span class="tok-v">err</span><span class="tok-op">:</span> <span class="tok-s">&#x27;User not found&#x27;</span> <span class="tok-op">}</span><span class="tok-op">)</span>
+<span class="tok-op">}</span>
+
+<span class="tok-k">return</span> <span class="tok-op">{</span>
+    <span class="tok-v">username</span><span class="tok-op">:</span> <span class="tok-v">user</span><span class="tok-op">.</span><span class="tok-v">username</span><span class="tok-op">,</span>
+    <span class="tok-v">email</span><span class="tok-op">:</span> <span class="tok-v">user</span><span class="tok-op">.</span><span class="tok-v">email</span><span class="tok-op">,</span>
+    <span class="tok-v">salary</span><span class="tok-op">:</span> <span class="tok-v">user</span><span class="tok-op">.</span><span class="tok-v">salary</span><span class="tok-op">,</span>
+    <span class="tok-v">role</span><span class="tok-op">:</span> <span class="tok-v">user</span><span class="tok-op">.</span><span class="tok-v">role</span><span class="tok-op">,</span>
+    <span class="tok-v">flag</span><span class="tok-op">:</span> <span class="tok-v">user</span><span class="tok-op">.</span><span class="tok-v">flag</span>
+<span class="tok-op">}</span></pre>
+
+<p>We see that this <code>(username !== tokenPayload.username)</code> check confirms that the user you&#39;re looking for is the same user as in your decoded jwt, which is only true if you&#39;re looking at your own user.</p>
+
+<p>Here i tried breaking <code>(username !== tokenPayload.username)</code> by creating a username called <code>"popo || admin"</code>, hoping the comparison would act like the JS expression:</p>
+<pre class="code"><span class="tok-v">admin</span> <span class="tok-op">!</span><span class="tok-op">=</span><span class="tok-op">=</span> <span class="tok-v">popo</span> <span class="tok-op">|</span><span class="tok-op">|</span> <span class="tok-v">admin</span></pre>
+<p>which would let me pass the check — but it fails because my username will always be interpreted as a plain string, and the literal string <code>"admin"</code> is never equal to the literal string <code>"popo || admin"</code>.</p>
+
+<p>The other condition we can try is <code>typeof username === 'string'</code> — here the username should be a string to even reach the check.</p>
+
+<p>In Node, if you send the parameter <code>username=xx</code> it will be a string, but if you send <code>username=x&amp;username=y</code>, it gets interpreted as an array: <code>username[0]=x</code>, <code>username[1]=y</code>.</p>
+
+<p>So sending the username parameter twice makes it an array, and passes the <code>typeof username === 'string'</code> check as false, bypassing the access-denied branch entirely.</p>
+
+<p>After passing this check we have another one, which checks if the user was found. Our goal is to get the admin info, so this line:</p>
+<pre class="code"><span class="tok-k">const</span> <span class="tok-v">user</span> <span class="tok-op">=</span> <span class="tok-k">await</span> <span class="tok-f">getUserByUsername</span><span class="tok-op">(</span><span class="tok-v">username</span><span class="tok-op">)</span></pre>
+<p>should resolve to <code>"admin"</code>.</p>
+
+<p class="label">looking at the getUserByUsername() code:</p>
+<pre class="code"><span class="tok-k">export</span> <span class="tok-k">async</span> <span class="tok-k">function</span> <span class="tok-f">getUserByUsername</span><span class="tok-op">(</span><span class="tok-v">username</span><span class="tok-op">:</span> <span class="tok-t">any</span><span class="tok-op">)</span><span class="tok-op">:</span> <span class="tok-t">Promise</span><span class="tok-op">&lt;</span><span class="tok-t">IUser</span> <span class="tok-op">|</span> <span class="tok-k">null</span><span class="tok-op">&gt;</span> <span class="tok-op">{</span>
+    <span class="tok-k">if</span> <span class="tok-op">(</span><span class="tok-f">looksLikeXPathInjection</span><span class="tok-op">(</span><span class="tok-v">username</span><span class="tok-op">)</span><span class="tok-op">)</span> <span class="tok-k">throw</span> <span class="tok-k">new</span> <span class="tok-f">Error</span><span class="tok-op">(</span><span class="tok-s">&#x27;bad&#x27;</span><span class="tok-op">)</span>
+    <span class="tok-k">const</span> <span class="tok-v">doc</span> <span class="tok-op">=</span> <span class="tok-k">await</span> <span class="tok-f">getDoc</span><span class="tok-op">(</span><span class="tok-op">)</span>
+    <span class="tok-k">const</span> <span class="tok-v">node</span> <span class="tok-op">=</span> <span class="tok-v">xpath</span><span class="tok-op">.</span><span class="tok-f">select1</span><span class="tok-op">(</span><span class="tok-s">`//user[username=&#x27;${username}&#x27;]`</span><span class="tok-op">,</span> <span class="tok-v">doc</span> <span class="tok-k">as</span> <span class="tok-t">any</span><span class="tok-op">)</span>
+    <span class="tok-k">return</span> <span class="tok-f">nodeToUser</span><span class="tok-op">(</span><span class="tok-v">node</span><span class="tok-op">)</span>
+<span class="tok-op">}</span></pre>
+
+<p class="label">and looksLikeXPathInjection():</p>
+<pre class="code"><span class="tok-k">function</span> <span class="tok-f">looksLikeXPathInjection</span><span class="tok-op">(</span><span class="tok-v">input</span><span class="tok-op">:</span> <span class="tok-t">string</span><span class="tok-op">)</span><span class="tok-op">:</span> <span class="tok-t">boolean</span> <span class="tok-op">{</span>
+    <span class="tok-k">const</span> <span class="tok-v">blacklist</span> <span class="tok-op">=</span> <span class="tok-op">[</span><span class="tok-s">&quot;&#x27;&quot;</span><span class="tok-op">,</span> <span class="tok-s">&#x27;;&#x27;</span><span class="tok-op">,</span> <span class="tok-s">&#x27;or&#x27;</span><span class="tok-op">,</span> <span class="tok-s">&#x27;and&#x27;</span><span class="tok-op">,</span> <span class="tok-s">&#x27;)&#x27;</span><span class="tok-op">,</span> <span class="tok-s">&quot;(&quot;</span><span class="tok-op">,</span> <span class="tok-s">&quot;/&quot;</span> <span class="tok-op">,</span> <span class="tok-s">&quot;doc&quot;</span><span class="tok-op">]</span> <span class="tok-op">;</span>
+    <span class="tok-k">return</span> <span class="tok-v">blacklist</span><span class="tok-op">.</span><span class="tok-f">some</span><span class="tok-op">(</span><span class="tok-v">pattern</span> <span class="tok-op">=</span><span class="tok-op">&gt;</span> <span class="tok-v">input</span><span class="tok-op">.</span><span class="tok-f">includes</span><span class="tok-op">(</span><span class="tok-v">pattern</span><span class="tok-op">)</span><span class="tok-op">)</span><span class="tok-op">;</span>
+<span class="tok-op">}</span></pre>
+
+<p>The problem here is that if we send an array, the xpath <code>//user[username=&#39;${username}&#39;]</code> will become <code>//user[username=&#39;our_array[]&#39;]</code>, which becomes <code>"x,y"</code> after it gets joined — the <code>${username}</code> value always gets passed to the array&#39;s default <code>toString()</code>, and if it&#39;s an array whose value is <code>[x,y]</code>, the result is the string <code>"x,y"</code>.</p>
+
+<p>Even if we send <code>username=admin&amp;username=admin</code>, the value becomes <code>//user[username=&#39;admin,admin&#39;]</code>, and that will return that no such user exists.</p>
+
+<p>We can take advantage of this by injecting our own condition inside <code>//user[username=&#39;${username}&#39;]</code>.</p>
+
+<p>By sending the following payload (<code>username=popo' or username='admin' or username='&amp;username=x</code>):</p>
+<pre class="code"><span class="tok-v">first</span> <span class="tok-v">parameter</span><span class="tok-op">:</span> <span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-v">popo</span><span class="tok-s">&#39;</span> <span class="tok-k">or</span> <span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-s">&#39;admin&#39;</span> <span class="tok-k">or</span> <span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-s">&#39;</span>
+<span class="tok-v">second</span> <span class="tok-v">parameter</span><span class="tok-op">:</span> <span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-v">x</span></pre>
+
+<p>This is again an array, and when it reaches <code>//user[username=&#39;${username}&#39;]</code>, after the array&#39;s <code>toString()</code> the condition becomes:</p>
+<pre class="code"><span class="tok-op">/</span><span class="tok-op">/</span><span class="tok-v">user</span><span class="tok-op">[</span><span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-s">&#39;popo&#39;</span> <span class="tok-k">or</span> <span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-s">&#39;admin&#39;</span> <span class="tok-k">or</span> <span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-s">&#39;,x&#39;</span><span class="tok-op">]</span></pre>
+
+<p>and this will return admin!</p>
+
+<p>The only problem left is this filter:</p>
+<pre class="code"><span class="tok-k">function</span> <span class="tok-f">looksLikeXPathInjection</span><span class="tok-op">(</span><span class="tok-v">input</span><span class="tok-op">:</span> <span class="tok-t">string</span><span class="tok-op">)</span><span class="tok-op">:</span> <span class="tok-t">boolean</span> <span class="tok-op">{</span>
+    <span class="tok-k">const</span> <span class="tok-v">blacklist</span> <span class="tok-op">=</span> <span class="tok-op">[</span><span class="tok-s">&quot;&#x27;&quot;</span><span class="tok-op">,</span> <span class="tok-s">&#x27;;&#x27;</span><span class="tok-op">,</span> <span class="tok-s">&#x27;or&#x27;</span><span class="tok-op">,</span> <span class="tok-s">&#x27;and&#x27;</span><span class="tok-op">,</span> <span class="tok-s">&#x27;)&#x27;</span><span class="tok-op">,</span> <span class="tok-s">&quot;(&quot;</span><span class="tok-op">,</span> <span class="tok-s">&quot;/&quot;</span> <span class="tok-op">,</span> <span class="tok-s">&quot;doc&quot;</span><span class="tok-op">]</span> <span class="tok-op">;</span>
+    <span class="tok-k">return</span> <span class="tok-v">blacklist</span><span class="tok-op">.</span><span class="tok-f">some</span><span class="tok-op">(</span><span class="tok-v">pattern</span> <span class="tok-op">=</span><span class="tok-op">&gt;</span> <span class="tok-v">input</span><span class="tok-op">.</span><span class="tok-f">includes</span><span class="tok-op">(</span><span class="tok-v">pattern</span><span class="tok-op">)</span><span class="tok-op">)</span><span class="tok-op">;</span>
+<span class="tok-op">}</span></pre>
+<p>which will detect the <code>or</code> keyword and the <code>&#39;</code> character in the input and cause our request to fail with a 500 error.</p>
+
+<p>But if we look closely: <code>looksLikeXPathInjection(input: string)</code> — this filter calls <code>input.includes(pattern)</code>, assuming <code>input</code> is always a string. When <code>input</code> is actually an array, <code>Array.prototype.includes()</code> checks for an exact matching <strong>element</strong>, not a substring — and none of our array&#39;s two elements exactly equals a single blacklisted token like <code>"or"</code> or <code>"'"</code>. So the filter silently returns <code>false</code> for every pattern, and we avoid the security check completely, simply by sending an array instead of a string.</p>
+</div>
+
+<div class="part" style="border-left-color:#7e22ce">
+<h2>The Exploit</h2>
+<p>- we log in.</p>
+<p>- we send a lookup for the admin, and in burp we see that we get access denied.</p>
+<p>- we send this request in place of <code>username=admin</code>:</p>
+<pre class="code"><span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-v">popo</span><span class="tok-s">&#39;</span><span class="tok-op">+</span><span class="tok-v">or</span><span class="tok-op">+</span><span class="tok-v">role</span><span class="tok-op">=</span><span class="tok-s">&#39;administrator&#39;</span><span class="tok-op">+</span><span class="tok-v">or</span><span class="tok-op">+</span><span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-s">&#39;</span><span class="tok-op">&amp;</span><span class="tok-v">username</span><span class="tok-op">=</span><span class="tok-v">x</span></pre>
+<p>- we get the flag in the output.</p>
+</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/lights.js"></script>
+</body>
+</html>
