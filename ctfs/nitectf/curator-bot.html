@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curator Bot: Prototype Pollution Chain to Pug RCE</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/highlight.css">
+</head>
+<body>
+<div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
+<div class="app">
+  <nav class="sidebar">
+    <h2>CTFS</h2>
+    <a class="nav-item" href="../../index.html"><span>Home</span></a>
+    <a class="nav-item" href="../../ctfs/index.html"><span>CTFS</span></a>
+    <a class="nav-item active" href="../../ctfs/nitectf/index.html"><span>niteCTF</span></a>
+    <a class="nav-item" href="../../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
+  </nav>
+  <div class="main">
+    <div class="topbar">
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <span class="tb-title">Curator Bot: Prototype Pollution Chain to Pug RCE</span>
+    </div>
+    <div class="content">
+<p class="crumbs"><a href="../index.html">CTFS</a><span>/</span><a href="index.html">niteCTF</a><span>/</span>Curator Bot</p>
+<h1 class="small">Curator Bot: Prototype Pollution Chain to Pug RCE</h1>
+<p class="challenge">A two-stage web challenge: escalate to curator through prototype pollution and type-coercion bugs, then turn that access into XSS in an admin bot and server-side RCE through Pug.</p>
+
+<div class="part" style="border-left-color:#fcd34d">
+<h2>Overview</h2>
+<p class="challenge">A two-stage web challenge: first escalate to an admin/curator session purely through prototype pollution and type-coercion bugs, then use that access to get an XSS payload run inside an authenticated bot, pivoting that into server-side RCE via a known Pug vulnerability.</p>
+
+<h2 class="sub-h">Part 1 — Becoming curator</h2>
+
+<div class="step">
+<h3>The merge bug</h3>
+<p><code>/theme</code> takes dotted query keys and deep-merges them into the session theme object, using the same merge function as the client-side <code>profile.js</code>. The function blocks the literal key names <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code> from being merge targets — but it uses <code>k in t</code> to decide whether to recurse, and <code>in</code> checks the entire prototype chain, not just own properties.</p>
+<p>This means a key like <code>valueOf</code> passes the denylist (it's not on the blocked list) but still resolves through inheritance to the real <code>Object.prototype.valueOf</code> function — a builtin shared by every object in the JS runtime. So:</p>
+<pre class="code"><span class="tok-k">GET</span> /theme?<span class="tok-v">valueOf</span>.<span class="tok-v">password</span>=<span class="tok-s">leekleek39</span></pre>
+<p>doesn't create a new property on <code>Object.prototype</code>. It mutates the existing <code>valueOf</code> function object, bolting a <code>.password</code> property directly onto it. Since there's only one <code>Object.prototype.valueOf</code> in the whole Node process, this mutation is global and session-independent.</p>
+</div>
+
+<div class="step">
+<h3>The login bridge</h3>
+<p>The user store does <code>users[username]</code> with no <code>hasOwnProperty</code>/<code>Object.hasOwn</code> guard. Nobody ever registered a user named <code>valueOf</code> (registration itself is blocked for that name, returning <code>taken=system</code>, because the same inheritance leak makes the register-check think it's occupied) — but looking it up still falls through the prototype chain to the same mutated <code>Object.prototype.valueOf</code> function. The plaintext password check (<code>users[username].password === suppliedPassword</code>) then passes, because you control <code>.password</code> on that object.</p>
+<pre class="code"><span class="tok-k">POST</span> /login  <span class="tok-v">username</span>=valueOf&<span class="tok-v">password</span>=<span class="tok-s">leekleek39</span></pre>
+<p>logs in as a "user" that never actually exists as a real record — it's a mutated builtin masquerading as one.</p>
+</div>
+
+<div class="step">
+<h3>The isAdmin coercion bug</h3>
+<p>Setting <code>isAdmin</code> the same way didn't initially work:</p>
+<pre class="code"><span class="tok-k">GET</span> /theme?<span class="tok-v">valueOf</span>.<span class="tok-v">isAdmin</span>=<span class="tok-n">true</span>   <span class="tok-op">→</span> stays false
+<span class="tok-k">GET</span> /theme?<span class="tok-v">valueOf</span>.<span class="tok-v">isAdmin</span>=<span class="tok-n">1</span>     <span class="tok-op">→</span> works</pre>
+<p>The admin check almost certainly uses <code>==</code> instead of <code>===</code>. Query params are always strings. <code>"true" == true</code> coerces <code>true</code> → <code>1</code> and <code>"true"</code> → <code>NaN</code>, so it's false. <code>"1" == true</code> coerces both sides to <code>1</code>, so it's true. One character (<code>1</code> vs <code>true</code>) was the whole blocker.</p>
+<p>With <code>valueOf.password</code>, <code>valueOf.isAdmin=1</code>, <code>valueOf.curator=1</code>, <code>valueOf.isCurator=1</code> all set, logging in as <code>valueOf</code> yields a real curator session.</p>
+</div>
+
+<div class="lesson">
+<span class="tag">Core lesson</span>
+<p>Two independently-shippable bugs (no own-property guard on lookups, and a denylist that only checks literal key names instead of what a key resolves to through inheritance) combine into a full authentication bypass with no real account ever created.</p>
+</div>
+</div>
+
+<div class="part" style="border-left-color:#fde68a">
+<h2 class="sub-h">Part 2 — XSS in the bot, then RCE</h2>
+
+<div class="step">
+<h3>Delivery via /report</h3>
+<p>The curator panel's form hints the expected input is a relative path (<code>/profile/somebody</code>), not a full URL. Reporting an absolute URL triggered "must be a card on this site"; reporting <code>/profile/&lt;my-card&gt;</code> (a profile you actually registered) was accepted — the bot visits that path with its own authenticated session.</p>
+</div>
+
+<div class="step">
+<h3>DOM XSS via the same pollution bug, client-side</h3>
+<p><code>profile.js</code> reads a badge value with a fallback: <code>_t.badgeName || 'valueOf'</code>, then does <code>innerHTML = _s(...)</code>. Using the identical merge-via-inheritance trick — this time through a URL fragment, which is never sent to the server but is reparsed client-side — you can pollute <code>Object.prototype.valueOf.html</code> with injected markup:</p>
+<pre class="code">/profile/&lt;card&gt;#theme={<span class="tok-s">"valueOf"</span>:{<span class="tok-s">"html"</span>:"&lt;img src=x onerror=...&gt;"}}</pre>
+<p>The fragment survives <code>/report</code> because the bot's browser parses the full URL, hash included, the same way a normal browser would.</p>
+</div>
+
+<div class="step">
+<h3>Fitting the payload in an unquoted attribute</h3>
+<p><code>onerror=</code> has no surrounding quotes, so it terminates at the first space or <code>&gt;</code>. Arrow functions (<code>=&gt;</code>) break it. Wrapping the real payload as <code>eval(atob('...'))</code> sidesteps both — base64 has no spaces or <code>&gt;</code>, so arbitrarily complex JS can ride inside it while the visible attribute stays parse-safe.</p>
+</div>
+
+<div class="step">
+<h3>What the first payload revealed</h3>
+<p>Running JS inside the bot's page means <code>fetch('/admin', {credentials:'include'})</code> sends the bot's session cookie, not the attacker's — classic CSRF-via-stored-XSS. The response exposed <code>/admin/publish</code>: a bot-only endpoint that deep-merges a JSON patch into a live card config and re-renders it with Pug, explicitly stating that top-level <code>__proto__</code>/<code>constructor</code>/<code>prototype</code> keys are rejected but nested keys are merged recursively with no further checks.</p>
+</div>
+
+<div class="step">
+<h3>The one-level-down bypass</h3>
+<p>The filter only inspects the top-level keys of the patch:</p>
+<pre class="code">{<span class="tok-s">"constructor"</span>: {...}}            <span class="tok-c">// rejected — top-level key</span>
+{<span class="tok-s">"card"</span>: {<span class="tok-s">"constructor"</span>: {...}}}  <span class="tok-c">// accepted — "constructor" is nested</span></pre>
+<p>Once the merge recurses into <code>card</code>, it never re-checks the denylist. <code>card.constructor</code> is just every object's inherited reference to <code>Object</code>; <code>.prototype</code> from there is the real <code>Object.prototype</code>. This time it's a genuine, successful pollution write (not a function-mutation workaround) because the filter is positional (depth-0 only), not structural (applied at every depth).</p>
+</div>
+
+<div class="step">
+<h3>Pug RCE — CVE-2021-21353</h3>
+<p>With <code>compileDebug</code> enabled, Pug splices line metadata for debug tracking directly into compiled template source as raw JS, with no sanitization, and — due to the same missing-own-property-guard class of bug — can read that metadata through the prototype chain instead of the real template AST. Polluting:</p>
+<pre class="code">{<span class="tok-s">"card"</span>: {<span class="tok-s">"constructor"</span>: {<span class="tok-s">"prototype"</span>: {<span class="tok-s">"block"</span>: {<span class="tok-s">"type"</span>: "Text", <span class="tok-s">"line"</span>: "&lt;attacker JS&gt;", <span class="tok-s">"val"</span>: ""}}}}}</pre>
+<p>makes every subsequent Pug render execute <code>&lt;attacker JS&gt;</code> as real Node code. The payload appended the flag (read via <code>child_process.execSync('cat /flag* ... || true')</code>) onto <code>pug_html</code>, the variable Pug uses to build its output, so the result showed up directly in the next <code>/feed</code> response.</p>
+<p>The <code>|| true</code> matters: <code>execSync</code> throws on a non-zero exit code, which would throw inside the spliced-in code and abort the render before the flag text was appended — a single missing file in the glob would kill the whole gadget otherwise.</p>
+<p>Because <code>Object.prototype</code> is one shared object for the life of the process, the pollution persisted — every <code>/feed</code> call afterward kept returning the flag.</p>
+</div>
+
+<div class="lesson">
+<span class="tag">Core lesson</span>
+<p>Validation that runs once at an entry point (checking only the outermost keys of a patch) isn't equivalent to validating every key a recursive merge will eventually touch. Combined with Pug trusting unsanitized line values as executable source, one missed depth level turned a config-merge endpoint into remote code execution.</p>
+</div>
+</div>
+
+<div class="through">
+<h2>Throughline</h2>
+<p>Every privilege boundary in this challenge — the pollution denylist, the user lookup, the admin-merge filter — checked names at one specific position (a literal blocklist, or depth 0 only) and never checked whether a resolved value was an own property versus one found by walking the prototype chain. Each stage was the same question asked in a new place: does this code use <code>obj[key]</code> or <code>key in obj</code> without an own-property guard, and what inherited object sits one hop further down the chain than the filter assumed?</p>
+</div>
+    </div>
+  </div>
+</div>
+<script src="../../assets/lights.js"></script>
+</body>
+</html>

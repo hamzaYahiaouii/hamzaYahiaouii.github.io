@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>admin takeover by ORDER-BY oracle</title>
+<title>Admin takeover by ORDER BY oracle</title>
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/highlight.css">
 </head>
@@ -11,23 +11,24 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2>🚩 CTFS</h2>
-    <a class="nav-item" href="../../index.html"><span class="nav-emoji">🏠</span><span>Home</span></a>
-    <a class="nav-item" href="../../ctfs/index.html"><span class="nav-emoji">🚩</span><span>CTFS</span></a>
-    <a class="nav-item" href="../../ctfs/nitectf.html"><span class="nav-emoji">🧪</span><span>niteCTF</span></a>
-    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span class="nav-emoji">🚩</span><span>BsideCtf</span></a>
+    <h2>CTFS</h2>
+    <a class="nav-item" href="../../index.html"><span>Home</span></a>
+    <a class="nav-item" href="../../ctfs/index.html"><span>CTFS</span></a>
+    <a class="nav-item" href="../../ctfs/nitectf/index.html"><span>niteCTF</span></a>
+    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
   </nav>
   <div class="main">
     <div class="topbar">
-      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">☰</button>
-      <span class="tb-title">admin takeover by ORDER-BY oracle</span>
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <span class="tb-title">Admin takeover by ORDER BY oracle</span>
     </div>
     <div class="content">
-<h1 style="font-size:1.3rem;">📄 admin takeover by ORDER-BY oracle</h1>
+<p class="crumbs"><a href="../index.html">CTFS</a><span>/</span><a href="index.html">BsideCtf</a><span>/</span>Admin takeover by ORDER BY oracle</p>
+<h1 class="small">Admin takeover by ORDER BY oracle</h1>
 <p class="challenge">Catalog API ORDER BY Oracle — Admin Takeover · Dec 19, 2026</p>
-<a class="home-card download" href="../files/LibraryVault.zip" download><span class="emoji">📎</span>LibraryVault.zip<span class="arrow">⬇</span></a>
+<a class="download" href="../files/LibraryVault.zip" download>LibraryVault.zip⬇</a>
 
-<div class="part" style="border-left-color:var(--a)">
+<div class="part" style="border-left-color:#fcd34d">
 <h2>Summary</h2>
 <p>The app has an endpoint called <code>/api/catalog</code>. It's supposed to just show a public list of books. But you can tell it to look at a different table (like <code>users</code>) and sort by any column — even a column it's supposed to keep secret, like <code>passwordhash</code>.</p>
 <p>It won't show you the password hash. There's a filter that deletes that field before sending the response back. But the filter runs too late: the database already sorted all the rows by password hash before the filter touched anything. So the order the rows come back in still tells you something about the hidden values, even though you never see them directly.</p>
@@ -36,7 +37,7 @@
 <p><b>Bottom line:</b> this lets anyone, without logging in, figure out the admin password and read the flag.</p>
 </div>
 
-<div class="part" style="border-left-color:var(--b)">
+<div class="part" style="border-left-color:#9333ea">
 <h2>Code Analysis</h2>
 
 <div class="step">
@@ -114,7 +115,7 @@
 </div>
 </div>
 
-<div class="part" style="border-left-color:var(--c)">
+<div class="part" style="border-left-color:#fde68a">
 <h2>Exploitation Steps</h2>
 
 <div class="step">
@@ -207,5 +208,6 @@
     </div>
   </div>
 </div>
+<script src="../../assets/lights.js"></script>
 </body>
 </html>

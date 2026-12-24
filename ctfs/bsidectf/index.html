@@ -11,28 +11,30 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2>🚩 CTFS</h2>
-    <a class="nav-item" href="../../index.html"><span class="nav-emoji">🏠</span><span>Home</span></a>
-    <a class="nav-item" href="../../ctfs/index.html"><span class="nav-emoji">🚩</span><span>CTFS</span></a>
-    <a class="nav-item" href="../../ctfs/nitectf.html"><span class="nav-emoji">🧪</span><span>niteCTF</span></a>
-    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span class="nav-emoji">🚩</span><span>BsideCtf</span></a>
+    <h2>CTFS</h2>
+    <a class="nav-item" href="../../index.html"><span>Home</span></a>
+    <a class="nav-item" href="../../ctfs/index.html"><span>CTFS</span></a>
+    <a class="nav-item" href="../../ctfs/nitectf/index.html"><span>niteCTF</span></a>
+    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
   </nav>
   <div class="main">
     <div class="topbar">
-      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">☰</button>
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
       <span class="tb-title">BsideCtf</span>
     </div>
     <div class="content">
-<h1>🚩 BsideCtf</h1>
-<p class="sub">Tap a challenge to open its writeup.</p>
-<div class="home-grid">
-<a class="home-card" href="lfi-idor.html"><span class="emoji">📄</span>Local file inclusion (LFI) ----&gt; IDOR<span class="arrow">›</span></a>
-<a class="home-card" href="ssti-query-params.html"><span class="emoji">📄</span>SSTI with filter bypass using the query parameters<span class="arrow">›</span></a>
-<a class="home-card" href="orderby-oracle.html"><span class="emoji">📄</span>admin takeover by ORDER-BY oracle<span class="arrow">›</span></a>
-<a class="home-card" href="prisma-oracle.html"><span class="emoji">📄</span>Account takeover via blind Prisma relation-filter oracle<span class="arrow">›</span></a>
+<p class="crumbs"><a href="../index.html">CTFS</a><span>/</span>BsideCtf</p>
+<h1>BsideCtf</h1>
+<p class="sub">Four web challenges. Pick one to read the full writeup, with code and the steps to the flag.</p>
+<div class="card-grid">
+<a class="card" href="lfi-idor.html"><h3>Local file inclusion to IDOR</h3><p>Ghostwriter: a file-read bug in a slide converter leaks another user’s job ID, and a missing ownership check hands over the restricted deck.</p><span class="tags"><span class="tag-pill">LFI</span><span class="tag-pill">IDOR</span><span class="tag-pill">Python</span></span><span class="go">Read writeup</span></a>
+<a class="card" href="ssti-query-params.html"><h3>SSTI with filter bypass via query parameters</h3><p>Messmer’s Flame: a Jinja2 template injection behind a blocklist, beaten by smuggling the blocked words through the URL.</p><span class="tags"><span class="tag-pill">SSTI</span><span class="tag-pill">Jinja2</span><span class="tag-pill">Filter bypass</span></span><span class="go">Read writeup</span></a>
+<a class="card" href="orderby-oracle.html"><h3>Admin takeover by ORDER BY oracle</h3><p>Catalog API: sort the users table by a hidden column and read the admin password from the row order.</p><span class="tags"><span class="tag-pill">SQL</span><span class="tag-pill">Oracle</span><span class="tag-pill">Auth</span></span><span class="go">Read writeup</span></a>
+<a class="card" href="prisma-oracle.html"><h3>Account takeover via blind Prisma filter oracle</h3><p>The Roundtable Marketplace: an unchecked Prisma filter lets you guess passwords one character at a time.</p><span class="tags"><span class="tag-pill">Prisma</span><span class="tag-pill">Blind</span><span class="tag-pill">Node.js</span></span><span class="go">Read writeup</span></a>
 </div>
     </div>
   </div>
 </div>
+<script src="../../assets/lights.js"></script>
 </body>
 </html>

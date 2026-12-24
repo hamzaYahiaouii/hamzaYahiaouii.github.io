@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Local file inclusion (LFI) ----&gt; IDOR</title>
+<title>Local file inclusion to IDOR</title>
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/highlight.css">
 </head>
@@ -11,23 +11,24 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2>🚩 CTFS</h2>
-    <a class="nav-item" href="../../index.html"><span class="nav-emoji">🏠</span><span>Home</span></a>
-    <a class="nav-item" href="../../ctfs/index.html"><span class="nav-emoji">🚩</span><span>CTFS</span></a>
-    <a class="nav-item" href="../../ctfs/nitectf.html"><span class="nav-emoji">🧪</span><span>niteCTF</span></a>
-    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span class="nav-emoji">🚩</span><span>BsideCtf</span></a>
+    <h2>CTFS</h2>
+    <a class="nav-item" href="../../index.html"><span>Home</span></a>
+    <a class="nav-item" href="../../ctfs/index.html"><span>CTFS</span></a>
+    <a class="nav-item" href="../../ctfs/nitectf/index.html"><span>niteCTF</span></a>
+    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
   </nav>
   <div class="main">
     <div class="topbar">
-      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">☰</button>
-      <span class="tb-title">Local file inclusion (LFI) ----&gt; IDOR</span>
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <span class="tb-title">Local file inclusion to IDOR</span>
     </div>
     <div class="content">
-<h1 style="font-size:1.3rem;">📄 Local file inclusion (LFI) ----&gt; IDOR</h1>
+<p class="crumbs"><a href="../index.html">CTFS</a><span>/</span><a href="index.html">BsideCtf</a><span>/</span>Local file inclusion to IDOR</p>
+<h1 class="small">Local file inclusion to IDOR</h1>
 <p class="challenge">Ghostwriter — Restricted Document Disclosure via Conversion-Engine SSRF-style File Read</p>
-<a class="home-card download" href="../files/ghostwriter.zip" download><span class="emoji">📎</span>ghostwriter.zip<span class="arrow">⬇</span></a>
+<a class="download" href="../files/ghostwriter.zip" download>ghostwriter.zip⬇</a>
 
-<div class="part" style="border-left-color:var(--a)">
+<div class="part" style="border-left-color:#fcd34d">
 <h2>Summary</h2>
 <p>This challenge contains a Ghostwriter presentation tool that lets members upload ODP/PPTX decks and convert them between formats. The Document-level access control is implemented correctly everywhere a document is read directly (can't read any restricted document in any way). However, two separate, unrelated flaws combine to disclose a restricted document (<code>bureau-closed-session.odp</code>) that normal permission checks should have kept hidden:</p>
 <p><b>1.</b> Media-reference path traversal in the conversion operation: when converting a presentation, the engine blindly follows whatever image/audio path the unzipped pptx declares, instead of making sure that path stays inside its own files. Because of this, an attacker can point that path at any file sitting in the worker's shared storage area — not just the files bundled inside that same pptx — and the engine will read it and hand it back embedded in the converted file. One of the files reachable this way is a shared log that records every user's conversion job IDs.</p>
@@ -35,7 +36,7 @@
 <p><b>Chained together:</b> craft a malicious deck → convert it → leak the shared conversion log via bug #1 → read another user's job_id from the log → fetch that job's result via bug #2 → obtain the restricted deck → read the flag embedded as plaintext on its last slide.</p>
 </div>
 
-<div class="part" style="border-left-color:var(--b)">
+<div class="part" style="border-left-color:#9333ea">
 <h2>Part 1 — The local file-read primitive</h2>
 
 <div class="step">
@@ -120,7 +121,7 @@
 </div>
 </div>
 
-<div class="part" style="border-left-color:var(--c)">
+<div class="part" style="border-left-color:#fde68a">
 <h2>Part 2 — The IDOR on conversion results</h2>
 <p class="label">api/conversions.py:</p>
 <pre class="code"><span class="tok-f">@bp.get</span><span class="tok-op">(</span><span class="tok-s">&quot;/&lt;job_id&gt;/result&quot;</span><span class="tok-op">)</span>
@@ -144,7 +145,7 @@
 <p class="note">Note: the equivalent artifact-download route (<code>api/artifacts.py</code>) does this correctly, checking <code>models.can_download_artifact()</code>. Only the conversions blueprint has the gap.</p>
 </div>
 
-<div class="part" style="border-left-color:var(--d)">
+<div class="part" style="border-left-color:#7e22ce">
 <h2>Exploitation steps</h2>
 
 <div class="step">
@@ -197,5 +198,6 @@ unzip -p result.odp Media/conversion.log</pre>
     </div>
   </div>
 </div>
+<script src="../../assets/lights.js"></script>
 </body>
 </html>

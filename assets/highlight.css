@@ -1,12 +1,16 @@
-/* VS-Code-dark-style code blocks */
-pre.code{background:#1e1e1e;border:1px solid #2d2d2d;border-radius:8px;padding:1rem 1.1rem;
-  overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;
-  line-height:1.6;margin:.6rem 0 0;white-space:pre;color:#d4d4d4;}
-pre.code .tok-k{color:#569cd6;}
-pre.code .tok-s{color:#ce9178;}
-pre.code .tok-c{color:#6a9955;font-style:italic;}
-pre.code .tok-n{color:#b5cea8;}
-pre.code .tok-f{color:#dcdcaa;}
-pre.code .tok-t{color:#4ec9b0;}
-pre.code .tok-v{color:#9cdcfe;}
-pre.code .tok-op{color:#d4d4d4;}
+/* Code blocks: VS Code style on black */
+pre,pre.code{position:relative;background:#000;border:1px solid #2c2638;border-top:28px solid #15121b;border-radius:10px;
+  padding:1rem 1.1rem;margin:.7rem 0 0;overflow-x:auto;font-family:var(--mono);font-size:.83rem;line-height:1.7;
+  white-space:pre;color:#e8e8ee;tab-size:2;box-shadow:0 10px 30px -14px #9333ea66;}
+pre::before,pre.code::before{content:"";position:absolute;top:-19px;left:12px;width:9px;height:9px;border-radius:50%;
+  background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840;}
+pre.code .tok-k{color:#d792ff;font-weight:600;}
+pre.code .tok-s{color:#a6f26b;}
+pre.code .tok-c{color:#6f8f72;font-style:italic;}
+pre.code .tok-n{color:#ff9e64;}
+pre.code .tok-f{color:#ffd84d;}
+pre.code .tok-t{color:#3ee8b5;}
+pre.code .tok-v{color:#7fdbff;}
+pre.code .tok-op{color:#ff7ab2;}
+pre::-webkit-scrollbar{height:8px;}
+pre::-webkit-scrollbar-thumb{background:#3b2f5c;border-radius:8px;}

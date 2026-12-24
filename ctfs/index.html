@@ -11,26 +11,28 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2>🚩 CTFS</h2>
-    <a class="nav-item" href="../index.html"><span class="nav-emoji">🏠</span><span>Home</span></a>
-    <a class="nav-item active" href="../ctfs/index.html"><span class="nav-emoji">🚩</span><span>CTFS</span></a>
-    <a class="nav-item" href="../ctfs/nitectf.html"><span class="nav-emoji">🧪</span><span>niteCTF</span></a>
-    <a class="nav-item" href="../ctfs/bsidectf/index.html"><span class="nav-emoji">🚩</span><span>BsideCtf</span></a>
+    <h2>CTFS</h2>
+    <a class="nav-item" href="../index.html"><span>Home</span></a>
+    <a class="nav-item active" href="../ctfs/index.html"><span>CTFS</span></a>
+    <a class="nav-item" href="../ctfs/nitectf/index.html"><span>niteCTF</span></a>
+    <a class="nav-item" href="../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
   </nav>
   <div class="main">
     <div class="topbar">
-      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">☰</button>
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
       <span class="tb-title">CTFS</span>
     </div>
     <div class="content">
-<h1>🚩 CTFS</h1>
-<p class="sub">Tap a CTF to open its writeups.</p>
-<div class="home-grid">
-<a class="home-card" href="nitectf.html"><span class="emoji">🧪</span>niteCTF<span class="arrow">›</span></a>
-<a class="home-card" href="bsidectf/index.html"><span class="emoji">🚩</span>BsideCtf<span class="arrow">›</span></a>
+<p class="crumbs">CTFS</p>
+<h1>CTFS</h1>
+<p class="sub">Writeups from the CTFs I played. Open one to see its challenges.</p>
+<div class="card-grid">
+<a class="card big" href="nitectf/index.html"><span class="count">1 challenge</span><h3>niteCTF</h3><p>Prototype pollution into Pug RCE.</p><span class="tags"><span class="tag-pill">Web</span></span><span class="go">Open CTF</span></a>
+<a class="card big" href="bsidectf/index.html"><span class="count">4 challenges</span><h3>BsideCtf</h3><p>LFI, SSTI, and two blind oracle attacks.</p><span class="tags"><span class="tag-pill">Web</span></span><span class="go">Open CTF</span></a>
 </div>
     </div>
   </div>
 </div>
+<script src="../assets/lights.js"></script>
 </body>
 </html>

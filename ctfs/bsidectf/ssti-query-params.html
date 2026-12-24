@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SSTI with filter bypass using the query parameters</title>
+<title>SSTI with filter bypass via query parameters</title>
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/highlight.css">
 </head>
@@ -11,28 +11,29 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2>🚩 CTFS</h2>
-    <a class="nav-item" href="../../index.html"><span class="nav-emoji">🏠</span><span>Home</span></a>
-    <a class="nav-item" href="../../ctfs/index.html"><span class="nav-emoji">🚩</span><span>CTFS</span></a>
-    <a class="nav-item" href="../../ctfs/nitectf.html"><span class="nav-emoji">🧪</span><span>niteCTF</span></a>
-    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span class="nav-emoji">🚩</span><span>BsideCtf</span></a>
+    <h2>CTFS</h2>
+    <a class="nav-item" href="../../index.html"><span>Home</span></a>
+    <a class="nav-item" href="../../ctfs/index.html"><span>CTFS</span></a>
+    <a class="nav-item" href="../../ctfs/nitectf/index.html"><span>niteCTF</span></a>
+    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
   </nav>
   <div class="main">
     <div class="topbar">
-      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">☰</button>
-      <span class="tb-title">SSTI with filter bypass using the query parameters</span>
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <span class="tb-title">SSTI with filter bypass via query parameters</span>
     </div>
     <div class="content">
-<h1 style="font-size:1.3rem;">📄 SSTI with filter bypass using the query parameters</h1>
+<p class="crumbs"><a href="../index.html">CTFS</a><span>/</span><a href="index.html">BsideCtf</a><span>/</span>SSTI with filter bypass via query parameters</p>
+<h1 class="small">SSTI with filter bypass via query parameters</h1>
 <p class="challenge">CTF Writeup: Messmer's Flame — SSTI via Query Parameter Smuggling</p>
 
-<div class="part" style="border-left-color:var(--a)">
+<div class="part" style="border-left-color:#fcd34d">
 <h2>Summary</h2>
 <p>This challenge is a website where you "speak a decree" to a character named Messmer, and whatever you type gets echoed back. The app runs your text through a template engine (Jinja2) before sending it back. That's dangerous, because if you can sneak special syntax into your text, the engine doesn't just print it.</p>
 <p>The app tried to stop this with a blocklist — it checks your input for dangerous words and characters like <code>.</code>, <code>_</code>, <code>'</code>, <code>config</code>, and <code>flag</code>, and refuses anything containing them. But the blocklist only checked one input field (<code>decree</code>). It never checked the URL's query string, even though a comment in the page's JavaScript hinted that query parameters get used too. That gap let us smuggle every "banned" word in through the URL instead, fully bypassing the filter, then pull those words into the template using safe, filter-approved Jinja tricks.</p>
 </div>
 
-<div class="part" style="border-left-color:var(--b)">
+<div class="part" style="border-left-color:#9333ea">
 <h2>Exploitation Steps</h2>
 
 <div class="step">
@@ -147,5 +148,6 @@
     </div>
   </div>
 </div>
+<script src="../../assets/lights.js"></script>
 </body>
 </html>

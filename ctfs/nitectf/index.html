@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>niteCTF</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/highlight.css">
+</head>
+<body>
+<div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
+<div class="app">
+  <nav class="sidebar">
+    <h2>CTFS</h2>
+    <a class="nav-item" href="../../index.html"><span>Home</span></a>
+    <a class="nav-item" href="../../ctfs/index.html"><span>CTFS</span></a>
+    <a class="nav-item active" href="../../ctfs/nitectf/index.html"><span>niteCTF</span></a>
+    <a class="nav-item" href="../../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
+  </nav>
+  <div class="main">
+    <div class="topbar">
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <span class="tb-title">niteCTF</span>
+    </div>
+    <div class="content">
+<p class="crumbs"><a href="../index.html">CTFS</a><span>/</span>niteCTF</p>
+<h1>niteCTF</h1>
+<p class="sub">Pick a challenge to read the full writeup, with code and the steps to the flag.</p>
+<div class="card-grid">
+<a class="card" href="curator-bot.html"><h3>Curator Bot: Prototype Pollution Chain to Pug RCE</h3><p>Pollute <code>valueOf</code> to become curator, hit the admin bot with XSS, then reach RCE through Pug (CVE-2021-21353).</p><span class="tags"><span class="tag-pill">Prototype pollution</span><span class="tag-pill">XSS</span><span class="tag-pill">Pug RCE</span></span><span class="go">Read writeup</span></a>
+</div>
+    </div>
+  </div>
+</div>
+<script src="../../assets/lights.js"></script>
+</body>
+</html>

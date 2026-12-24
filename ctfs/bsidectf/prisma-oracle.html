@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Account takeover via blind Prisma relation-filter oracle</title>
+<title>Account takeover via blind Prisma filter oracle</title>
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/highlight.css">
 </head>
@@ -11,23 +11,24 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2>🚩 CTFS</h2>
-    <a class="nav-item" href="../../index.html"><span class="nav-emoji">🏠</span><span>Home</span></a>
-    <a class="nav-item" href="../../ctfs/index.html"><span class="nav-emoji">🚩</span><span>CTFS</span></a>
-    <a class="nav-item" href="../../ctfs/nitectf.html"><span class="nav-emoji">🧪</span><span>niteCTF</span></a>
-    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span class="nav-emoji">🚩</span><span>BsideCtf</span></a>
+    <h2>CTFS</h2>
+    <a class="nav-item" href="../../index.html"><span>Home</span></a>
+    <a class="nav-item" href="../../ctfs/index.html"><span>CTFS</span></a>
+    <a class="nav-item" href="../../ctfs/nitectf/index.html"><span>niteCTF</span></a>
+    <a class="nav-item active" href="../../ctfs/bsidectf/index.html"><span>BsideCtf</span></a>
   </nav>
   <div class="main">
     <div class="topbar">
-      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">☰</button>
-      <span class="tb-title">Account takeover via blind Prisma relation-filter oracle</span>
+      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <span class="tb-title">Account takeover via blind Prisma filter oracle</span>
     </div>
     <div class="content">
-<h1 style="font-size:1.3rem;">📄 Account takeover via blind Prisma relation-filter oracle</h1>
+<p class="crumbs"><a href="../index.html">CTFS</a><span>/</span><a href="index.html">BsideCtf</a><span>/</span>Account takeover via blind Prisma filter oracle</p>
+<h1 class="small">Account takeover via blind Prisma filter oracle</h1>
 <p class="challenge">CTF Writeup: The Roundtable Marketplace</p>
-<a class="home-card download" href="../files/Elden_Lord_-_The_Two_Halves.zip" download><span class="emoji">📎</span>Elden_Lord_-_The_Two_Halves.zip<span class="arrow">⬇</span></a>
+<a class="download" href="../files/Elden_Lord_-_The_Two_Halves.zip" download>Elden_Lord_-_The_Two_Halves.zip⬇</a>
 
-<div class="part" style="border-left-color:var(--a)">
+<div class="part" style="border-left-color:#fcd34d">
 <h2>Summary</h2>
 <p>This challenge is a shop API. You can search the item catalogue by sending a filter in the request body. The problem is that the server takes your filter and hands it straight to the database, with zero checks on what's inside it.</p>
 <p>The database used here is Prisma (a tool that turns JS objects into database queries). Prisma lets you filter not just on an item's own fields, but on fields that belong to related records too. That's a normal, useful feature.</p>
@@ -37,7 +38,7 @@
 <p>It gets more interesting with the second target, Queen Marika. She doesn't sell any items at all, so there's no Item -&gt; seller -&gt; Marika path to abuse directly. But the data model links Radagon and Marika together as "the two halves" of the same being, through a relation field called <code>otherHalf</code>. Radagon does sell an item. So the path becomes Item -&gt; seller (Radagon) -&gt; otherHalf (Marika) -&gt; password. The same oracle trick works, just with one extra hop.</p>
 </div>
 
-<div class="part" style="border-left-color:var(--b)">
+<div class="part" style="border-left-color:#9333ea">
 <h2>Code Analysis</h2>
 
 <div class="step">
@@ -124,7 +125,7 @@
 </div>
 </div>
 
-<div class="part" style="border-left-color:var(--c)">
+<div class="part" style="border-left-color:#fde68a">
 <h2>Exploitation Steps</h2>
 
 <div class="step">
@@ -191,7 +192,7 @@
 </div>
 </div>
 
-<div class="part" style="border-left-color:var(--d)">
+<div class="part" style="border-left-color:#7e22ce">
 <h2>Full Payload with Python</h2>
 <pre class="code"><span class="tok-k">import</span> <span class="tok-v">requests</span>
 <span class="tok-k">import</span> <span class="tok-v">json</span>
@@ -236,5 +237,6 @@
     </div>
   </div>
 </div>
+<script src="../../assets/lights.js"></script>
 </body>
 </html>
