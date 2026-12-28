@@ -11,29 +11,30 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2><a href="../../ctfs/index.html">CTFS</a></h2>
-    <a class="nav-item" href="../../index.html">Home</a>
-    <details class="nav-folder" open><summary><span class="folder"></span>CTFS</summary><div class="nav-children"><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../../ctfs/nitectf/index.html">niteCTF</a></summary><div class="nav-children"><a class="nav-item" href="../../ctfs/nitectf/curator-bot.html">Curator Bot</a></div></details><details class="nav-folder" open><summary><span class="folder"></span><a class="folder-link" href="../../ctfs/bsidectf/index.html">BsideCtf</a></summary><div class="nav-children"><a class="nav-item" href="../../ctfs/bsidectf/lfi-idor.html">LFI to IDOR</a><a class="nav-item" href="../../ctfs/bsidectf/ssti-query-params.html">SSTI filter bypass</a><a class="nav-item" href="../../ctfs/bsidectf/orderby-oracle.html">ORDER BY oracle</a><a class="nav-item" href="../../ctfs/bsidectf/prisma-oracle.html">Prisma filter oracle</a></div></details></div></details>
+    <h2><a href="../../index.html">Home</a></h2>
+    <details class="nav-folder" open><summary><span class="folder"></span>CTFS</summary><div class="nav-children"><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../../ctfs/nitectf/index.html">niteCTF</a></summary><div class="nav-children"><a class="nav-item" href="../../ctfs/nitectf/curator-bot.html">Curator Bot</a></div></details><details class="nav-folder" open><summary><span class="folder"></span><a class="folder-link" href="../../ctfs/bsidectf/index.html">BsideCtf</a></summary><div class="nav-children"><a class="nav-item" href="../../ctfs/bsidectf/lfi-idor.html">LFI to IDOR</a><a class="nav-item" href="../../ctfs/bsidectf/ssti-query-params.html">SSTI filter bypass</a><a class="nav-item" href="../../ctfs/bsidectf/orderby-oracle.html">ORDER BY oracle</a><a class="nav-item" href="../../ctfs/bsidectf/prisma-oracle.html">Prisma filter oracle</a><a class="nav-item" href="../../ctfs/bsidectf/cursor-parallax.html">CSS Ligature Leak</a></div></details></div></details>
     <details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../../htb/index.html">HTB</a></summary><div class="nav-children"><a class="nav-item" href="../../htb/trea-portal.html">Trea Portal</a><a class="nav-item" href="../../htb/secure-note.html">Secure Note</a></div></details>
   </nav>
   <div class="main">
     <div class="topbar">
-      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <button onclick="document.body.classList.toggle('menu-open')" aria-label="Open menu">Menu</button>
       <span class="tb-title">BsideCtf</span>
     </div>
     <div class="content">
 <p class="crumbs"><a href="../index.html">CTFS</a><span>/</span>BsideCtf</p>
 <h1>BsideCtf</h1>
-<p class="sub">Four web challenges. Pick one to read the full writeup, with code and the steps to the flag.</p>
+<p class="sub">Five web challenges. Pick one to read the full writeup, with code and the steps to the flag.</p>
 <div class="card-grid">
 <a class="card" href="lfi-idor.html"><h3>Local file inclusion to IDOR</h3><p>Ghostwriter: a file-read bug in a slide converter leaks another user’s job ID, and a missing ownership check hands over the restricted deck.</p><span class="tags"><span class="tag-pill">LFI</span><span class="tag-pill">IDOR</span><span class="tag-pill">Python</span></span><span class="go">Read writeup</span></a>
 <a class="card" href="ssti-query-params.html"><h3>SSTI with filter bypass via query parameters</h3><p>Messmer’s Flame: a Jinja2 template injection behind a blocklist, beaten by smuggling the blocked words through the URL.</p><span class="tags"><span class="tag-pill">SSTI</span><span class="tag-pill">Jinja2</span><span class="tag-pill">Filter bypass</span></span><span class="go">Read writeup</span></a>
 <a class="card" href="orderby-oracle.html"><h3>Admin takeover by ORDER BY oracle</h3><p>Catalog API: sort the users table by a hidden column and read the admin password from the row order.</p><span class="tags"><span class="tag-pill">SQL</span><span class="tag-pill">Oracle</span><span class="tag-pill">Auth</span></span><span class="go">Read writeup</span></a>
 <a class="card" href="prisma-oracle.html"><h3>Account takeover via blind Prisma filter oracle</h3><p>The Roundtable Marketplace: an unchecked Prisma filter lets you guess passwords one character at a time.</p><span class="tags"><span class="tag-pill">Prisma</span><span class="tag-pill">Blind</span><span class="tag-pill">Node.js</span></span><span class="go">Read writeup</span></a>
+<a class="card" href="cursor-parallax.html"><h3>CSS Ligature-Based Data Exfiltration</h3><p>A CSS-only side channel: encode the flag’s next letter as a layout shift, then read the shift back from a moderation bot’s logged mouse click.</p><span class="tags"><span class="tag-pill">CSP bypass</span><span class="tag-pill">Side channel</span><span class="tag-pill">Font ligatures</span></span><span class="go">Read writeup</span></a>
 </div>
     </div>
   </div>
 </div>
 <script src="../../assets/lights.js"></script>
+<script src="../../assets/code-tools.js"></script>
 </body>
 </html>

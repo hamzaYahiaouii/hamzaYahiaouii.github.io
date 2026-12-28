@@ -29,6 +29,7 @@
     var head = el('div', 'file-name', 'Select a file from the tree');
     var pre = el('pre', 'code', '// Pick a file on the left to read it');
     view.append(head, pre);
+    if (window.CodeTools) window.CodeTools.enhancePre(pre);
     var root = {};
     Object.keys(data.files).forEach(function (path) {
       var parts = path.split('/'), node = root;

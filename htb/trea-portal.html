@@ -11,14 +11,13 @@
 <div class="sidebar-backdrop" onclick="document.body.classList.remove('menu-open')"></div>
 <div class="app">
   <nav class="sidebar">
-    <h2><a href="../ctfs/index.html">CTFS</a></h2>
-    <a class="nav-item" href="../index.html">Home</a>
-    <details class="nav-folder"><summary><span class="folder"></span>CTFS</summary><div class="nav-children"><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../ctfs/nitectf/index.html">niteCTF</a></summary><div class="nav-children"><a class="nav-item" href="../ctfs/nitectf/curator-bot.html">Curator Bot</a></div></details><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../ctfs/bsidectf/index.html">BsideCtf</a></summary><div class="nav-children"><a class="nav-item" href="../ctfs/bsidectf/lfi-idor.html">LFI to IDOR</a><a class="nav-item" href="../ctfs/bsidectf/ssti-query-params.html">SSTI filter bypass</a><a class="nav-item" href="../ctfs/bsidectf/orderby-oracle.html">ORDER BY oracle</a><a class="nav-item" href="../ctfs/bsidectf/prisma-oracle.html">Prisma filter oracle</a></div></details></div></details>
+    <h2><a href="../index.html">Home</a></h2>
+    <details class="nav-folder"><summary><span class="folder"></span>CTFS</summary><div class="nav-children"><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../ctfs/nitectf/index.html">niteCTF</a></summary><div class="nav-children"><a class="nav-item" href="../ctfs/nitectf/curator-bot.html">Curator Bot</a></div></details><details class="nav-folder"><summary><span class="folder"></span><a class="folder-link" href="../ctfs/bsidectf/index.html">BsideCtf</a></summary><div class="nav-children"><a class="nav-item" href="../ctfs/bsidectf/lfi-idor.html">LFI to IDOR</a><a class="nav-item" href="../ctfs/bsidectf/ssti-query-params.html">SSTI filter bypass</a><a class="nav-item" href="../ctfs/bsidectf/orderby-oracle.html">ORDER BY oracle</a><a class="nav-item" href="../ctfs/bsidectf/prisma-oracle.html">Prisma filter oracle</a><a class="nav-item" href="../ctfs/bsidectf/cursor-parallax.html">CSS Ligature Leak</a></div></details></div></details>
     <details class="nav-folder" open><summary><span class="folder"></span><a class="folder-link" href="../htb/index.html">HTB</a></summary><div class="nav-children"><a class="nav-item active" href="../htb/trea-portal.html">Trea Portal</a><a class="nav-item" href="../htb/secure-note.html">Secure Note</a></div></details>
   </nav>
   <div class="main">
     <div class="topbar">
-      <button onclick="document.body.classList.add('menu-open')" aria-label="Open menu">Menu</button>
+      <button onclick="document.body.classList.toggle('menu-open')" aria-label="Open menu">Menu</button>
       <span class="tb-title">Trea Portal</span>
     </div>
     <div class="content">
@@ -127,5 +126,6 @@
   </div>
 </div>
 <script src="../assets/lights.js"></script>
+<script src="../assets/code-tools.js"></script>
 </body>
 </html>
