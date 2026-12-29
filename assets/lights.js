@@ -3,7 +3,7 @@
   var box = document.createElement('div');
   box.className = 'lights';
   box.setAttribute('aria-hidden', 'true');
-  var count = window.innerWidth < 820 ? 22 : 45;
+  var count = window.innerWidth < 820 ? 42 : 85;
   function rand(a, b) { return a + Math.random() * (b - a); }
   for (var i = 0; i < count; i++) {
     var d = document.createElement('i'), size = rand(2, 5);
